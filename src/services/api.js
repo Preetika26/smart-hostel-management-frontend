@@ -2,7 +2,7 @@ import axios from "axios";
 
 // Axios instance with base config
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://smart-hostel-management-backend.onrender.com/api",
   withCredentials: true
 });
 
