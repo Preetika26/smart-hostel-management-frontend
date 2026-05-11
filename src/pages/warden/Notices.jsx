@@ -1,0 +1,43 @@
+import { useState, useEffect } from 'react';
+import { noticeAPI } from '../../services/api';
+import DataTable from '../../components/DataTable';
+import StatusBadge from '../../components/StatusBadge';
+import toast, { Toaster } from 'react-hot-toast';
+
+const Notices = () => {
+  const [notices, setNotices] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => { fetchNotices(); }, []);
+
+  const fetchNotices = async () => {
+    try {
+      const res = await noticeAPI.getAll();
+      setNotices(res.data.notices || []);
+    } catch { toast.error('Failed to load notices'); }
+    finally { setLoading(false); }
+  };
+
+  const columns = [
+    { header: 'Title', accessor: 'title' },
+    { header: 'Type', render: (r) => <StatusBadge status={r.type} /> },
+    { header: 'By', render: (r) => r.uploadedBy?.name || '—' },
+    { header: 'Date', render: (r) => new Date(r.createdAt).toLocaleDateString() },
+    { header: 'File', render: (r) => r.fileUrl ? <a href={`http://localhost:5000${r.fileUrl}`} target="_blank" rel="noreferrer" className="text-brand-400 hover:underline text-xs">View</a> : '—' },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <Toaster position="top-right" />
+      <div className="animate-fade-in-up">
+        <h1 className="text-2xl font-bold text-surface-100">Notices</h1>
+        <p className="text-surface-400 mt-1">View hostel announcements</p>
+      </div>
+      <div className="animate-fade-in-up">
+        <DataTable columns={columns} data={notices} loading={loading} emptyMessage="No notices" />
+      </div>
+    </div>
+  );
+};
+
+export default Notices;
