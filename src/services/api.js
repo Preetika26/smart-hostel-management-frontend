@@ -1,4 +1,5 @@
 import axios from "axios";
+import { API_BASE_URL } from "../utils/fileUrl";
 
 // Axios instance with base config
 const API = axios.create({

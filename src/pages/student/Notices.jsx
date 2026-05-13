@@ -3,6 +3,7 @@ import { noticeAPI } from '../../services/api';
 import DataTable from '../../components/DataTable';
 import StatusBadge from '../../components/StatusBadge';
 import toast, { Toaster } from 'react-hot-toast';
+import { resolveFileUrl } from '../../utils/fileUrl';
 
 const Notices = () => {
   const [notices, setNotices] = useState([]);
@@ -23,7 +24,7 @@ const Notices = () => {
     { header: 'Type', render: (r) => <StatusBadge status={r.type} /> },
     { header: 'Description', accessor: 'description' },
     { header: 'Date', render: (r) => new Date(r.createdAt).toLocaleDateString() },
-    { header: 'Action', render: (r) => r.fileUrl ? <a href={`http://localhost:5000${r.fileUrl}`} target="_blank" rel="noreferrer" className="text-brand-400 hover:underline text-xs">View File</a> : '—' },
+    { header: 'Action', render: (r) => r.fileUrl ? <a href={resolveFileUrl(r.fileUrl)} target="_blank" rel="noreferrer" className="text-brand-400 hover:underline text-xs">View File</a> : '—' },
   ];
 
   return (

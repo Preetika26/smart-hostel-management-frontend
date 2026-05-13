@@ -6,6 +6,7 @@ import Modal from '../../components/Modal';
 import FormInput from '../../components/FormInput';
 import toast, { Toaster } from 'react-hot-toast';
 import { HiOutlinePlus, HiOutlineTrash } from 'react-icons/hi';
+import { resolveFileUrl } from '../../utils/fileUrl';
 
 const Notices = () => {
   const [notices, setNotices] = useState([]);
@@ -55,7 +56,7 @@ const Notices = () => {
     { header: 'Type', render: (r) => <StatusBadge status={r.type} /> },
     { header: 'By', render: (r) => r.uploadedBy?.name || '—' },
     { header: 'Date', render: (r) => new Date(r.createdAt).toLocaleDateString() },
-    { header: 'File', render: (r) => r.fileUrl ? <a href={`http://localhost:5000${r.fileUrl}`} target="_blank" rel="noreferrer" className="text-brand-400 hover:underline text-xs">View</a> : '—' },
+    { header: 'File', render: (r) => r.fileUrl ? <a href={resolveFileUrl(r.fileUrl)} target="_blank" rel="noreferrer" className="text-brand-400 hover:underline text-xs">View</a> : '—' },
   ];
 
   return (

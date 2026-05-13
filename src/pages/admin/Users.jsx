@@ -5,6 +5,7 @@ import StatusBadge from '../../components/StatusBadge';
 import Modal from '../../components/Modal';
 import toast, { Toaster } from 'react-hot-toast';
 import { HiOutlineCheck, HiOutlineTrash, HiOutlineEye } from 'react-icons/hi';
+import { resolveFileUrl } from '../../utils/fileUrl';
 
 const Users = () => {
   const [users, setUsers] = useState([]);
@@ -145,7 +146,7 @@ const Users = () => {
                 <div className="flex items-center justify-between mb-3">
                   <p className="text-xs text-surface-500 uppercase tracking-wider">Identity Proof</p>
                   <a 
-                    href={`http://localhost:5000/${selectedUser.idProof.replace(/\\/g, '/').replace(/^\/+/, '')}`} 
+                    href={resolveFileUrl(selectedUser.idProof)} 
                     target="_blank" 
                     rel="noreferrer" 
                     className="text-brand-400 hover:text-brand-300 text-xs font-medium"
@@ -156,13 +157,13 @@ const Users = () => {
                 <div className="rounded-xl overflow-hidden border border-surface-700/50 bg-surface-900/50">
                   {selectedUser.idProof.toLowerCase().endsWith('.pdf') ? (
                     <iframe 
-                      src={`http://localhost:5000/${selectedUser.idProof.replace(/\\/g, '/').replace(/^\/+/, '')}`} 
+                      src={resolveFileUrl(selectedUser.idProof)} 
                       className="w-full h-96" 
                       title="ID Proof"
                     />
                   ) : (
                     <img 
-                      src={`http://localhost:5000/${selectedUser.idProof.replace(/\\/g, '/').replace(/^\/+/, '')}`} 
+                      src={resolveFileUrl(selectedUser.idProof)} 
                       alt="ID Proof" 
                       className="max-h-96 mx-auto object-contain"
                     />

@@ -6,6 +6,7 @@ import FormInput from '../../components/FormInput';
 import toast, { Toaster } from 'react-hot-toast';
 import { HiOutlinePlus, HiOutlineTrash, HiOutlinePencil, HiOutlineEye } from 'react-icons/hi';
 import StatusBadge from '../../components/StatusBadge';
+import { resolveFileUrl } from '../../utils/fileUrl';
 
 const Wardens = () => {
   const [wardens, setWardens] = useState([]);
@@ -236,7 +237,7 @@ const Wardens = () => {
                 <div className="flex items-center justify-between mb-3">
                   <p className="text-xs text-surface-500 uppercase tracking-wider">Identity Proof</p>
                   <a 
-                    href={`http://localhost:5000/${selectedWarden.idProof.replace(/\\/g, '/').replace(/^\/+/, '')}`} 
+                    href={resolveFileUrl(selectedWarden.idProof)} 
                     target="_blank" 
                     rel="noreferrer" 
                     className="text-brand-400 hover:text-brand-300 text-xs font-medium"
@@ -247,13 +248,13 @@ const Wardens = () => {
                 <div className="rounded-xl overflow-hidden border border-surface-700/50 bg-surface-900/50">
                   {selectedWarden.idProof.toLowerCase().endsWith('.pdf') ? (
                     <iframe 
-                      src={`http://localhost:5000/${selectedWarden.idProof.replace(/\\/g, '/').replace(/^\/+/, '')}`} 
+                      src={resolveFileUrl(selectedWarden.idProof)} 
                       className="w-full h-96" 
                       title="ID Proof"
                     />
                   ) : (
                     <img 
-                      src={`http://localhost:5000/${selectedWarden.idProof.replace(/\\/g, '/').replace(/^\/+/, '')}`} 
+                      src={resolveFileUrl(selectedWarden.idProof)} 
                       alt="ID Proof" 
                       className="max-h-96 mx-auto object-contain"
                     />
